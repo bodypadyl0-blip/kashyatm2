@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kashyatm | الأخصاص - الصف</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{margin:0;background:#070B14;color:#fff;min-height:100vh;padding-bottom:40px}
+.topbar{background:linear-gradient(135deg,#0B1426,#111E3A);padding:22px 16px 26px;border-radius:0 0 28px 28px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.logoRow{display:flex;align-items:center;gap:12px}
+.logo{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#FACC15,#F59E0B);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 4px 15px rgba(0,0,0,0.3)}
+h1{margin:0;font-size:26px;font-weight:900} h1 span{color:#FACC15}
+.sub{color:#94A3B8;font-size:13px;margin-top:5px}
+.owner{margin-top:14px;background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.25);padding:10px 12px;border-radius:12px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
+.owner b{color:#FACC15}
+.stats{display:flex;gap:8px;margin-top:16px}
+.stat{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{font-size:22px;display:block;margin-bottom:2px} .stat span{font-size:11px;color:#94A3B8;font-weight:600}
+.search{margin:16px}
+.search input{width:100%;background:#0F172A;border:1px solid #1E293B;color:#fff;padding:14px;border-radius:14px;outline:none;font-size:15px;transition:0.2s}
+.search input:focus{border-color:#FACC15;box-shadow:0 0 0 2px rgba(250,204,21,0.2)}
+#list{padding:0 16px 12px;display:flex;flex-direction:column;gap:14px}
+
+/* تأثيرات الحالة */
+.card{background:linear-gradient(180deg,#111C30,#0B1325);border:1px solid #1E293B;border-radius:20px;padding:16px;box-shadow:0 4px 10px rgba(0,0,0,0.2);transition:all 0.3s ease}
+.card.empty-card {background: linear-gradient(180deg, #2D1B1B, #1A1010); border-color: rgba(239, 68, 68, 0.4); box-shadow: 0 4px 10px rgba(0,0,0,0.2);}
+.card.empty-card .bank {color: #F87171;}
+.card.ok-card {opacity: 1; border-color: rgba(22,163,74,0.4); box-shadow: 0 0 15px rgba(22,163,74,0.15);}
+
+.cardHead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.bankBox{display:flex;gap:12px;align-items:center}
+.bankIcon{width:52px;height:52px;background:#1E293B;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;border:1px solid rgba(255,255,255,0.05)}
+.bank{font-weight:900;font-size:17px;line-height:1.3}
+.loc{color:#94A3B8;font-size:13px;margin-top:4px}
+.badge{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;white-space:nowrap}
+.badge.ok{background:rgba(22,163,74,0.15);color:#4ADE80;border:1px solid rgba(22,163,74,0.3)}
+.badge.empty{background:rgba(220,38,38,0.15);color:#F87171;border:1px solid rgba(220,38,38,0.3)}
+.badge.unknown{background:rgba(100,116,139,0.2);color:#CBD5E1;border:1px solid rgba(100,116,139,0.3)}
+.timeUpdate{color:#94A3B8;font-size:12px;margin-top:12px;display:flex;align-items:center;gap:4px}
+.reportBtns{display:flex;gap:8px;margin-top:14px}
+.reportBtns button{flex:1;padding:11px 8px;border-radius:12px;border:none;font-weight:800;font-size:13px;cursor:pointer;transition:.15s;font-family:'Cairo',sans-serif}
+.reportBtns button:active{transform:scale(.96)}
+.btn-ok{background:rgba(22,163,74,0.1);color:#4ADE80;border:1px solid rgba(22,163,74,0.2)}
+.btn-ok:hover{background:rgba(22,163,74,0.2)}
+.btn-empty{background:rgba(220,38,38,0.1);color:#F87171;border:1px solid rgba(220,38,38,0.2)}
+.btn-empty:hover{background:rgba(220,38,38,0.2)}
+.footer{text-align:center;color:#64748B;font-size:12px;margin-top:24px;padding:0 16px;line-height:1.8}
+.footer b{color:#FACC15}
+.coming{margin:14px 16px 0;background:rgba(250,204,21,.08);border:1px dashed rgba(250,204,21,.3);color:#FACC15;padding:12px;border-radius:14px;text-align:center;font-weight:700;font-size:13px}
+.empty-state{text-align:center;color:#94A3B8;padding:40px 16px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logoRow">
+    <div class="logo">💵</div>
+    <div>
+      <h1>Kashy<span>atm</span></h1>
+      <div class="sub">اعرف قبل ما تنزل 🚶‍♂️</div>
+    </div>
+  </div>
+  <div class="owner">📍 الأخصاص - الصف - الجيزة</div>
+  <div class="stats">
+    <div class="stat"><b id="stTotal">0</b><span>ماكينات</span></div>
+    <div class="stat"><b id="stOk" style="color:#4ADE80">0</b><span>فيها فلوس</span></div>
+    <div class="stat"><b id="stEmpty" style="color:#F87171">0</b><span>فاضية</span></div>
+  </div>
+</div>
+
+<div class="search">
+  <input id="searchInput" type="text" placeholder="🔍 ابحث عن ماكينة أو مكان...">
+</div>
+
+<div class="coming">🚀 قريبًا: القرى المجاورة إن شاء الله</div>
+
+<div id="list"></div>
+
+<div class="footer">
+  صاحب الفكرة وتنفيذ: <b>عبدالرحمن محمود</b><br>
+  ساعد غيرك وبلّغ عن حالة الماكينة 💪
+</div>
+
+<script>
+// بيانات Firebase الخاصة بك
+const firebaseConfig = {
+  apiKey: "AIzaSyCVlz5io7g6f4JhmTbRSmX2X_A1qCmfU2E",
+  authDomain: "kashyatm-d2209.firebaseapp.com",
+  databaseURL: "https://kashyatm-d2209-default-rtdb.firebaseio.com",
+  projectId: "kashyatm-d2209",
+  storageBucket: "kashyatm-d2209.firebasestorage.app",
+  messagingSenderId: "759557277371",
+  appId: "1:759557277371:web:76d1b13229db6fefcecb9e"
+};
+
+// تهيئة Firebase
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const atmsRef = db.ref('atms');
+
+// الماكينات الخمسة (هتتحفظ أول مرة بس)
+const initialATMs = {
+  atm1:{ bank:'ماكينة بنك مصر', location:'عند البنزينة', icon:'⛽', status:'unknown', lastUpdate:0 },
+  atm2:{ bank:'ماكينة البنك الأهلي', location:'عند البنزينة', icon:'🏦', status:'unknown', lastUpdate:0 },
+  atm3:{ bank:'ماكينة البنك الزراعي', location:'جنب مكتبة نوبل', icon:'🌾', status:'unknown', lastUpdate:0 },
+  atm4:{ bank:'ماكينة بنك القاهرة', location:'عند فرع أورنج', icon:'📱', status:'unknown', lastUpdate:0 },
+  atm5:{ bank:'ماكينة البريد المصري', location:'شارع البوسطه', icon:'📮', status:'unknown', lastUpdate:0 }
+};
+
+// لو الداتا فاضية، املأها بالماكينات
+atmsRef.once('value').then(snap => { 
+  if(!snap.exists()) atmsRef.set(initialATMs); 
+});
+
+function timeAgo(ts){
+  if(!ts) return 'لسه محدش بلّغ';
+  const d = Math.floor((Date.now()-ts)/60000);
+  if(d<1) return 'دلوقتي';
+  if(d<60) return `من ${d} دقيقة`;
+  const h = Math.floor(d/60);
+  if(h<24) return `من ${h} ساعة`;
+  return `من ${Math.floor(h/24)} يوم`;
+}
+
+// دالة التبليغ (بتحدث Firebase)
+function report(id, status){
+  atmsRef.child(id).update({ status: status, lastUpdate: Date.now() });
+}
+
+function buildCard(id, atm){
+  const map = {
+    ok:['badge ok','✅ فيها فلوس'],
+    empty:['badge empty','❌ فاضية'],
+    unknown:['badge unknown','❓ مش معروف']
+  };
+  const [cls,txt] = map[atm.status] || map.unknown;
+  const safeLoc = atm.location ? atm.location : '';
+  
+  let cardClass = 'card';
+  if (atm.status === 'empty') cardClass = 'card empty-card';
+  if (atm.status === 'ok') cardClass = 'card ok-card';
+
+  return `
+  <div class="${cardClass}">
+    <div class="cardHead">
+      <div class="bankBox">
+        <div class="bankIcon">${atm.icon || '🏧'}</div>
+        <div>
+          <div class="bank">${atm.bank || 'ماكينة'}</div>
+          <div class="loc">${safeLoc}</div>
+        </div>
+      </div>
+      <span class="${cls}">${txt}</span>
+    </div>
+    <div class="timeUpdate">🕐 آخر تحديث: ${timeAgo(atm.lastUpdate)}</div>
+    <div class="reportBtns">
+      <button class="btn-ok" onclick="report('${id}','ok')">فيها فلوس</button>
+      <button class="btn-empty" onclick="report('${id}','empty')">فاضية</button>
+    </div>
+  </div>`;
+}
+
+let allData = {};
+// مراقبة التغييرات في Firebase لحظياً
+atmsRef.on('value', snap => {
+  allData = snap.val() || {};
+  render();
+});
+
+function render(){
+  const q = (document.getElementById('searchInput').value || '').trim();
+  const list = document.getElementById('list');
+  const entries = Object.entries(allData).sort(([a],[b]) => a.localeCompare(b));
+  
+  let ok=0, empty=0;
+  entries.forEach(([,v]) => { if(v.status==='ok') ok++; if(v.status==='empty') empty++; });
+  
+  document.getElementById('stTotal').textContent = entries.length;
+  document.getElementById('stOk').textContent = ok;
+  document.getElementById('stEmpty').textContent = empty;
+
+  const filtered = entries.filter(([,v]) => ((v.bank||'')+' '+(v.location||'')).includes(q));
+  list.innerHTML = filtered.length
+    ? filtered.map(([id,v]) => buildCard(id,v)).join('')
+    : '<div class="empty-state">مفيش نتائج للبحث</div>';
+}
+
+document.getElementById('searchInput').addEventListener('input', render);
+</script>
+</body>
+</html>
