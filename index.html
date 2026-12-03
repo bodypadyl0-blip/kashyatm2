@@ -25,10 +25,34 @@ h1{margin:0;font-size:26px;font-weight:900} h1 span{color:#FACC15}
 .search input:focus{border-color:#FACC15;box-shadow:0 0 0 2px rgba(250,204,21,0.2)}
 #list{padding:0 16px 12px;display:flex;flex-direction:column;gap:14px}
 
+/* تصميم البانر الإرشادي */
+.info-banner {
+  margin: 0 16px 16px;
+  background: linear-gradient(135deg, rgba(250,204,21,0.1), rgba(250,204,21,0.05));
+  border: 1px solid rgba(250,204,21,0.3);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.info-icon { font-size: 24px; line-height: 1; }
+.info-text { font-size: 13px; color: #E2E8F0; line-height: 1.6; }
+.info-text b { color: #FACC15; }
+.green-text { color: #4ADE80; font-weight: 800; }
+.red-text { color: #F87171; font-weight: 800; }
+
 /* تأثيرات الحالة */
 .card{background:linear-gradient(180deg,#111C30,#0B1325);border:1px solid #1E293B;border-radius:20px;padding:16px;box-shadow:0 4px 10px rgba(0,0,0,0.2);transition:all 0.3s ease}
-.card.empty-card {background: linear-gradient(180deg, #2D1B1B, #1A1010); border-color: rgba(239, 68, 68, 0.4); box-shadow: 0 4px 10px rgba(0,0,0,0.2);}
-.card.empty-card .bank {color: #F87171;}
+
+/* كارت الفاضي بقى أحمر واضح */
+.card.empty-card {
+    background: linear-gradient(180deg, #4A1010, #2C0808); 
+    border: 1px solid rgba(239, 68, 68, 0.6); 
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.2);
+}
+.card.empty-card .bank { color: #FCA5A5; }
+
 .card.ok-card {opacity: 1; border-color: rgba(22,163,74,0.4); box-shadow: 0 0 15px rgba(22,163,74,0.15);}
 
 .cardHead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
@@ -38,7 +62,7 @@ h1{margin:0;font-size:26px;font-weight:900} h1 span{color:#FACC15}
 .loc{color:#94A3B8;font-size:13px;margin-top:4px}
 .badge{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;white-space:nowrap}
 .badge.ok{background:rgba(22,163,74,0.15);color:#4ADE80;border:1px solid rgba(22,163,74,0.3)}
-.badge.empty{background:rgba(220,38,38,0.15);color:#F87171;border:1px solid rgba(220,38,38,0.3)}
+.badge.empty{background:rgba(220,38,38,0.2);color:#F87171;border:1px solid rgba(220,38,38,0.4)}
 .badge.unknown{background:rgba(100,116,139,0.2);color:#CBD5E1;border:1px solid rgba(100,116,139,0.3)}
 .timeUpdate{color:#94A3B8;font-size:12px;margin-top:12px;display:flex;align-items:center;gap:4px}
 .reportBtns{display:flex;gap:8px;margin-top:14px}
@@ -46,8 +70,8 @@ h1{margin:0;font-size:26px;font-weight:900} h1 span{color:#FACC15}
 .reportBtns button:active{transform:scale(.96)}
 .btn-ok{background:rgba(22,163,74,0.1);color:#4ADE80;border:1px solid rgba(22,163,74,0.2)}
 .btn-ok:hover{background:rgba(22,163,74,0.2)}
-.btn-empty{background:rgba(220,38,38,0.1);color:#F87171;border:1px solid rgba(220,38,38,0.2)}
-.btn-empty:hover{background:rgba(220,38,38,0.2)}
+.btn-empty{background:rgba(220,38,38,0.15);color:#F87171;border:1px solid rgba(220,38,38,0.3)}
+.btn-empty:hover{background:rgba(220,38,38,0.25)}
 .footer{text-align:center;color:#64748B;font-size:12px;margin-top:24px;padding:0 16px;line-height:1.8}
 .footer b{color:#FACC15}
 .coming{margin:14px 16px 0;background:rgba(250,204,21,.08);border:1px dashed rgba(250,204,21,.3);color:#FACC15;padding:12px;border-radius:14px;text-align:center;font-weight:700;font-size:13px}
@@ -76,6 +100,15 @@ h1{margin:0;font-size:26px;font-weight:900} h1 span{color:#FACC15}
   <input id="searchInput" type="text" placeholder="🔍 ابحث عن ماكينة أو مكان...">
 </div>
 
+<div class="info-banner">
+  <div class="info-icon">💡</div>
+  <div class="info-text">
+    <b>إزاي تستخدم الموقع؟</b><br>
+    لو نزلت سحبت فلوس ولقيتها مليانة، دوس <span class="green-text">فيها فلوس</span> عشان تفيد اللي جاي بعدك.<br>
+    ولو لقيتها فاضية، دوس <span class="red-text">فاضية</span> عشان تحذر غيرك وتوفر عليه المشوار. <b>ساعدنا نساعدك 🤝</b>
+  </div>
+</div>
+
 <div class="coming">🚀 قريبًا: القرى المجاورة إن شاء الله</div>
 
 <div id="list"></div>
@@ -102,7 +135,6 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 const atmsRef = db.ref('atms');
 
-// الماكينات الخمسة (هتتحفظ أول مرة بس)
 const initialATMs = {
   atm1:{ bank:'ماكينة بنك مصر', location:'عند البنزينة', icon:'⛽', status:'unknown', lastUpdate:0 },
   atm2:{ bank:'ماكينة البنك الأهلي', location:'عند البنزينة', icon:'🏦', status:'unknown', lastUpdate:0 },
@@ -111,7 +143,6 @@ const initialATMs = {
   atm5:{ bank:'ماكينة البريد المصري', location:'شارع البوسطه', icon:'📮', status:'unknown', lastUpdate:0 }
 };
 
-// لو الداتا فاضية، املأها بالماكينات
 atmsRef.once('value').then(snap => { 
   if(!snap.exists()) atmsRef.set(initialATMs); 
 });
@@ -126,7 +157,6 @@ function timeAgo(ts){
   return `من ${Math.floor(h/24)} يوم`;
 }
 
-// دالة التبليغ (بتحدث Firebase)
 function report(id, status){
   atmsRef.child(id).update({ status: status, lastUpdate: Date.now() });
 }
@@ -165,7 +195,6 @@ function buildCard(id, atm){
 }
 
 let allData = {};
-// مراقبة التغييرات في Firebase لحظياً
 atmsRef.on('value', snap => {
   allData = snap.val() || {};
   render();
