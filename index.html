@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kashyatm | الأخصاص - الصف</title>
 
-<!-- كود أيقونة الموقع -->
+<!-- كود أيقونة الموقع (لما حد يحفظه على الشاشة) -->
 <link rel="manifest" href='data:application/manifest+json,{"name":"Kashyatm","short_name":"Kashyatm","display":"standalone"}'>
 <link rel="apple-touch-icon" href="https://i.ibb.co/6PZ4K5B/kashy-logo.png">
 
@@ -17,7 +17,11 @@
 body{margin:0;background:#070B14;color:#fff;min-height:100vh;padding-bottom:40px}
 .topbar{background:linear-gradient(135deg,#0B1426,#111E3A);padding:22px 16px 26px;border-radius:0 0 28px 28px;border-bottom:1px solid rgba(255,255,255,0.05)}
 .logoRow{display:flex;align-items:center;gap:12px}
-.logo{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#FACC15,#F59E0B);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 4px 15px rgba(0,0,0,0.3)}
+
+/* تعديل اللوجو عشان يظهر الصورة */
+.logo{width:60px;height:60px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(0,0,0,0.3);overflow:hidden;padding:4px;}
+.logo img{width:100%;height:100%;object-fit:contain;}
+
 h1{margin:0;font-size:26px;font-weight:900} h1 span{color:#FACC15}
 .sub{color:#94A3B8;font-size:13px;margin-top:5px}
 .owner{margin-top:14px;background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.25);padding:10px 12px;border-radius:12px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
@@ -80,7 +84,10 @@ h1{margin:0;font-size:26px;font-weight:900} h1 span{color:#FACC15}
 
 <div class="topbar">
   <div class="logoRow">
-    <div class="logo">💵</div>
+    <div class="logo">
+      <!-- اللوجو الجديد هنا -->
+      <img src="https://i.ibb.co/6PZ4K5B/kashy-logo.png" alt="Kashy Logo">
+    </div>
     <div>
       <h1>Kashy<span>atm</span></h1>
       <div class="sub">اعرف قبل ما تنزل 🚶‍♂️</div>
