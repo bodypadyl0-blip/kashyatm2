@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kashyatm | الأخصاص - الصف</title>
+
+<!-- كود أيقونة الموقع -->
+<link rel="manifest" href='data:application/manifest+json,{"name":"Kashyatm","short_name":"Kashyatm","display":"standalone"}'>
+<link rel="apple-touch-icon" href="https://i.ibb.co/6PZ4K5B/kashy-logo.png">
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
@@ -112,6 +117,7 @@ h1{margin:0;font-size:26px;font-weight:900} h1 span{color:#FACC15}
 </div>
 
 <script>
+// بيانات Firebase الخاصة بك
 const firebaseConfig = {
   apiKey: "AIzaSyCVlz5io7g6f4JhmTbRSmX2X_A1qCmfU2E",
   authDomain: "kashyatm-d2209.firebaseapp.com",
@@ -122,6 +128,7 @@ const firebaseConfig = {
   appId: "1:759557277371:web:76d1b13229db6fefcecb9e"
 };
 
+// تهيئة Firebase
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 const atmsRef = db.ref('atms');
@@ -152,7 +159,7 @@ function report(id, status){
   atmsRef.child(id).update({ status: status, lastUpdate: Date.now() });
 }
 
-// ** خاصية التصفير التلقائي **
+// خاصية التصفير التلقائي (3 ساعات)
 function resetOldReports(){
   const THREE_HOURS = 3 * 60 * 60 * 1000;
   const now = Date.now();
@@ -229,7 +236,7 @@ function render(){
 
 document.getElementById('searchInput').addEventListener('input', render);
 
-// شغل التصفير التلقائي أول ما الصفحة تفتح، وكل 10 دقايق
+// تشغيل التصفير التلقائي
 resetOldReports();
 setInterval(resetOldReports, 10 * 60 * 1000);
 
