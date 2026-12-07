@@ -14,7 +14,6 @@ body{margin:0;background:#070B14;color:#fff;min-height:100vh;padding-bottom:40px
 .topbar{background:linear-gradient(135deg,#0B1426,#111E3A);padding:22px 16px 26px;border-radius:0 0 28px 28px;border-bottom:1px solid rgba(255,255,255,0.05)}
 .logoRow{display:flex;align-items:center;gap:12px}
 
-/* رجعنا الإيموجي */
 .logo{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#FACC15,#F59E0B);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 4px 15px rgba(0,0,0,0.3)}
 
 h1{margin:0;font-size:26px;font-weight:900} h1 span{color:#FACC15}
@@ -29,7 +28,6 @@ h1{margin:0;font-size:26px;font-weight:900} h1 span{color:#FACC15}
 .search input:focus{border-color:#FACC15;box-shadow:0 0 0 2px rgba(250,204,21,0.2)}
 #list{padding:0 16px 12px;display:flex;flex-direction:column;gap:14px}
 
-/* تصميم البانر الإرشادي */
 .info-banner {
   margin: 0 16px 16px;
   background: linear-gradient(135deg, rgba(250,204,21,0.1), rgba(250,204,21,0.05));
@@ -46,7 +44,6 @@ h1{margin:0;font-size:26px;font-weight:900} h1 span{color:#FACC15}
 .green-text { color: #4ADE80; font-weight: 800; }
 .red-text { color: #F87171; font-weight: 800; }
 
-/* تأثيرات الحالة */
 .card{background:linear-gradient(180deg,#111C30,#0B1325);border:1px solid #1E293B;border-radius:20px;padding:16px;box-shadow:0 4px 10px rgba(0,0,0,0.2);transition:all 0.3s ease}
 .card.empty-card {background: linear-gradient(180deg, #4A1010, #2C0808); border: 1px solid rgba(239, 68, 68, 0.6); box-shadow: 0 4px 15px rgba(220, 38, 38, 0.2);}
 .card.empty-card .bank { color: #FCA5A5; }
@@ -116,7 +113,6 @@ h1{margin:0;font-size:26px;font-weight:900} h1 span{color:#FACC15}
 </div>
 
 <script>
-// بيانات Firebase الخاصة بك
 const firebaseConfig = {
   apiKey: "AIzaSyCVlz5io7g6f4JhmTbRSmX2X_A1qCmfU2E",
   authDomain: "kashyatm-d2209.firebaseapp.com",
@@ -127,7 +123,6 @@ const firebaseConfig = {
   appId: "1:759557277371:web:76d1b13229db6fefcecb9e"
 };
 
-// تهيئة Firebase
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 const atmsRef = db.ref('atms');
@@ -158,9 +153,9 @@ function report(id, status){
   atmsRef.child(id).update({ status: status, lastUpdate: Date.now() });
 }
 
-// خاصية التصفير التلقائي (3 ساعات)
+// ** التعديل الجديد: تصفير الحالة بعد 24 ساعة **
 function resetOldReports(){
-  const THREE_HOURS = 3 * 60 * 60 * 1000;
+  const ONE_DAY = 24 * 60 * 60 * 1000; // 24 ساعة
   const now = Date.now();
   
   atmsRef.once('value').then(snap => {
@@ -169,7 +164,7 @@ function resetOldReports(){
     
     Object.keys(data).forEach(key => {
       const atm = data[key];
-      if(atm.lastUpdate && (now - atm.lastUpdate) > THREE_HOURS && atm.status !== 'unknown'){
+      if(atm.lastUpdate && (now - atm.lastUpdate) > ONE_DAY && atm.status !== 'unknown'){
         atmsRef.child(key).update({ status: 'unknown' });
       }
     });
@@ -235,7 +230,6 @@ function render(){
 
 document.getElementById('searchInput').addEventListener('input', render);
 
-// تشغيل التصفير التلقائي
 resetOldReports();
 setInterval(resetOldReports, 10 * 60 * 1000);
 
